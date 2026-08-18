@@ -1,227 +1,2373 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/assets/styles-HFd-lWOD.css" data-precedence="default"><title>SafeJourney — Continuous Night-Time Travel Safety</title><meta name="author" content="SafeJourney"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Lovable"><meta name="description" content="One safety session across train, station, walking, auto and cab. SafeJourney closes the monitoring gap between transport modes on night journeys."><meta property="og:title" content="SafeJourney — One Journey. One Safety Session."><meta property="og:description" content="Continuous protection across trains, cabs, autos and walking — automatically."><link rel="modulepreload" href="/assets/index-iL2O5xz_.js"><link rel="modulepreload" href="/assets/routes-B7ZWzgwd.js"><link rel="modulepreload" href="/assets/card-b2Ie5SaB.js"><link rel="modulepreload" href="/assets/users-D-RTFIvp.js"><link rel="modulepreload" href="/assets/x-Cf4t3QkV.js"><link rel="modulepreload" href="/assets/Comparison-CdIj9_aE.js"><link rel="icon" href="/favicon.ico" type="image/x-icon">
-<style>
-	@font-face {
-		font-family: 'CameraPlainVariable';
-		src: url('https://cdn.gpteng.co/mcp-widgets/v1/fonts/CameraPlainVariable.woff2') format('woff2');
-		font-weight: 100 900;
-		font-style: normal;
-		font-display: swap;
-	}
+<html lang="en">
 
-	#lovable-badge {
-		--badge-bg: #1b1b1b;
-		--badge-text: #c5c1b9;
-		--badge-text-hover: #dcdad5;
-		--badge-radius: 6px;
-		--badge-padding: 8px;
-		--badge-gap: 6px;
-		--badge-shadow: 
-			0 0 0 1px rgba(0, 0, 0, 0.88),
-			0 1px 0 0 rgba(0, 0, 0, 0.04),
-			0 2px 2px -1px rgba(0, 0, 0, 0.08),
-			0 4px 4px -2px rgba(0, 0, 0, 0.08),
-			0 8px 8px -4px rgba(0, 0, 0, 0.08),
-			0 16px 16px -8px rgba(0, 0, 0, 0.08);
-		--badge-transition-duration: 0.2s;
-		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
-		--focus-color: #575ECF;
-		--focus-offset: 2px;
-		--focus-width: 2px;
-		
-		position: fixed;
-		bottom: 12px;
-		right: 12px;
-		height: 24px;
-		display: flex;
-		align-items: center;
-		z-index: 1000000;
-		background-color: var(--badge-bg) !important;
-		color: var(--badge-text) !important;
-		border-radius: var(--badge-radius);
-		box-shadow: var(--badge-shadow) !important;
-		font-size: 12px;
-		font-family: CameraPlainVariable, "CameraPlainVariable Fallback", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		font-weight: 400 !important;
-		text-transform: none !important;
-		font-feature-settings: normal !important;
-		transform: translateZ(0);
-		will-change: transform, opacity;
-	}
+<head>
 
-	#lovable-badge-cta {
-		display: flex;
-		align-items: center;
-		gap: var(--badge-gap);
-		padding: 0 var(--badge-padding);
-		height: 100%;
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
+    <meta charset="UTF-8">
 
-	#lovable-badge-cta:hover {
-		background: rgba(255, 255, 255, 0.04);
-		color: var(--badge-text-hover);
-	}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-	#lovable-badge-cta:active {
-		transform: scale(0.98);
-	}
-
-	#lovable-badge-cta:focus {
-		outline: none;
-	}
-
-	#lovable-badge-cta:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: var(--focus-offset);
-		z-index: 1;
-	}
-
-	#lovable-badge-text {
-		line-height: 1;
-	}
-
-	#lovable-badge-divider {
-		width: 1px;
-		height: 24px;
-		background-color: rgba(255, 255, 255, 0.04);
-		flex-shrink: 0;
-	}
-
-	#lovable-badge-close {
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		cursor: pointer;
-		background: none;
-		border: none;
-		padding: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
-		flex-shrink: 0;
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
-
-	#lovable-badge-close:hover {
-		background: rgba(255, 255, 255, 0.04);
-	}
-
-	#lovable-badge-close:active {
-		transform: scale(0.92);
-	}
-
-	#lovable-badge-close:focus {
-		outline: none;
-	}
-
-	#lovable-badge-close:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: calc(var(--focus-offset) * -1);
-		z-index: 1;
-	}
-
-	#lovable-badge-close svg path {
-		fill: var(--badge-text);
-		transition: fill var(--badge-transition-duration) ease;
-	}
-
-	#lovable-badge-close:hover svg path {
-		fill: var(--badge-text-hover);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		#lovable-badge-cta,
-		#lovable-badge-close,
-		#lovable-badge-close svg path {
-			transition: none;
-		}
-		
-		#lovable-badge-cta:active,
-		#lovable-badge-close:active {
-			transform: none;
-		}
-	}
-
-	@media (prefers-contrast: high) {
-		#lovable-badge {
-			--badge-bg: #000;
-			--badge-text: #fff;
-			--badge-text-hover: #fff;
-			border: 2px solid currentColor;
-		}
-		
-		#lovable-badge-cta:focus-visible,
-		#lovable-badge-close:focus-visible {
-			outline-width: 3px;
-		}
-	}
-</style>
-<script defer="" src="/~flock.js" data-proxy-url="/~api/analytics"></script><meta name="twitter:title" content="SafeJourney — One Journey. One Safety Session."><meta name="twitter:description" content="Continuous protection across trains, cabs, autos and walking — automatically."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7b2406688a36c84763b3f9640b8f8255/id-preview-aebd719e--0d981d89-45dd-4362-82d4-826190750cdb.lovable.app-1786961544425.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/7b2406688a36c84763b3f9640b8f8255/id-preview-aebd719e--0d981d89-45dd-4362-82d4-826190750cdb.lovable.app-1786961544425.png"><style type="text/css">[data-sonner-toaster][dir=ltr],html[dir=ltr]{--toast-icon-margin-start:-3px;--toast-icon-margin-end:4px;--toast-svg-margin-start:-1px;--toast-svg-margin-end:0px;--toast-button-margin-start:auto;--toast-button-margin-end:0;--toast-close-button-start:0;--toast-close-button-end:unset;--toast-close-button-transform:translate(-35%, -35%)}[data-sonner-toaster][dir=rtl],html[dir=rtl]{--toast-icon-margin-start:4px;--toast-icon-margin-end:-3px;--toast-svg-margin-start:0px;--toast-svg-margin-end:-1px;--toast-button-margin-start:0;--toast-button-margin-end:auto;--toast-close-button-start:unset;--toast-close-button-end:0;--toast-close-button-transform:translate(35%, -35%)}[data-sonner-toaster]{position:fixed;width:var(--width);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;--gray1:hsl(0, 0%, 99%);--gray2:hsl(0, 0%, 97.3%);--gray3:hsl(0, 0%, 95.1%);--gray4:hsl(0, 0%, 93%);--gray5:hsl(0, 0%, 90.9%);--gray6:hsl(0, 0%, 88.7%);--gray7:hsl(0, 0%, 85.8%);--gray8:hsl(0, 0%, 78%);--gray9:hsl(0, 0%, 56.1%);--gray10:hsl(0, 0%, 52.3%);--gray11:hsl(0, 0%, 43.5%);--gray12:hsl(0, 0%, 9%);--border-radius:8px;box-sizing:border-box;padding:0;margin:0;list-style:none;outline:0;z-index:999999999;transition:transform .4s ease}@media (hover:none) and (pointer:coarse){[data-sonner-toaster][data-lifted=true]{transform:none}}[data-sonner-toaster][data-x-position=right]{right:var(--offset-right)}[data-sonner-toaster][data-x-position=left]{left:var(--offset-left)}[data-sonner-toaster][data-x-position=center]{left:50%;transform:translateX(-50%)}[data-sonner-toaster][data-y-position=top]{top:var(--offset-top)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--offset-bottom)}[data-sonner-toast]{--y:translateY(100%);--lift-amount:calc(var(--lift) * var(--gap));z-index:var(--z-index);position:absolute;opacity:0;transform:var(--y);touch-action:none;transition:transform .4s,opacity .4s,height .4s,box-shadow .2s;box-sizing:border-box;outline:0;overflow-wrap:anywhere}[data-sonner-toast][data-styled=true]{padding:16px;background:var(--normal-bg);border:1px solid var(--normal-border);color:var(--normal-text);border-radius:var(--border-radius);box-shadow:0 4px 12px rgba(0,0,0,.1);width:var(--width);font-size:13px;display:flex;align-items:center;gap:6px}[data-sonner-toast]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-y-position=top]{top:0;--y:translateY(-100%);--lift:1;--lift-amount:calc(1 * var(--gap))}[data-sonner-toast][data-y-position=bottom]{bottom:0;--y:translateY(100%);--lift:-1;--lift-amount:calc(var(--lift) * var(--gap))}[data-sonner-toast][data-styled=true] [data-description]{font-weight:400;line-height:1.4;color:#3f3f3f}[data-rich-colors=true][data-sonner-toast][data-styled=true] [data-description]{color:inherit}[data-sonner-toaster][data-sonner-theme=dark] [data-description]{color:#e8e8e8}[data-sonner-toast][data-styled=true] [data-title]{font-weight:500;line-height:1.5;color:inherit}[data-sonner-toast][data-styled=true] [data-icon]{display:flex;height:16px;width:16px;position:relative;justify-content:flex-start;align-items:center;flex-shrink:0;margin-left:var(--toast-icon-margin-start);margin-right:var(--toast-icon-margin-end)}[data-sonner-toast][data-promise=true] [data-icon]>svg{opacity:0;transform:scale(.8);transform-origin:center;animation:sonner-fade-in .3s ease forwards}[data-sonner-toast][data-styled=true] [data-icon]>*{flex-shrink:0}[data-sonner-toast][data-styled=true] [data-icon] svg{margin-left:var(--toast-svg-margin-start);margin-right:var(--toast-svg-margin-end)}[data-sonner-toast][data-styled=true] [data-content]{display:flex;flex-direction:column;gap:2px}[data-sonner-toast][data-styled=true] [data-button]{border-radius:4px;padding-left:8px;padding-right:8px;height:24px;font-size:12px;color:var(--normal-bg);background:var(--normal-text);margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end);border:none;font-weight:500;cursor:pointer;outline:0;display:flex;align-items:center;flex-shrink:0;transition:opacity .4s,box-shadow .2s}[data-sonner-toast][data-styled=true] [data-button]:focus-visible{box-shadow:0 0 0 2px rgba(0,0,0,.4)}[data-sonner-toast][data-styled=true] [data-button]:first-of-type{margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end)}[data-sonner-toast][data-styled=true] [data-cancel]{color:var(--normal-text);background:rgba(0,0,0,.08)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-styled=true] [data-cancel]{background:rgba(255,255,255,.3)}[data-sonner-toast][data-styled=true] [data-close-button]{position:absolute;left:var(--toast-close-button-start);right:var(--toast-close-button-end);top:0;height:20px;width:20px;display:flex;justify-content:center;align-items:center;padding:0;color:var(--gray12);background:var(--normal-bg);border:1px solid var(--gray4);transform:var(--toast-close-button-transform);border-radius:50%;cursor:pointer;z-index:1;transition:opacity .1s,background .2s,border-color .2s}[data-sonner-toast][data-styled=true] [data-close-button]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-styled=true] [data-disabled=true]{cursor:not-allowed}[data-sonner-toast][data-styled=true]:hover [data-close-button]:hover{background:var(--gray2);border-color:var(--gray5)}[data-sonner-toast][data-swiping=true]::before{content:'';position:absolute;left:-100%;right:-100%;height:100%;z-index:-1}[data-sonner-toast][data-y-position=top][data-swiping=true]::before{bottom:50%;transform:scaleY(3) translateY(50%)}[data-sonner-toast][data-y-position=bottom][data-swiping=true]::before{top:50%;transform:scaleY(3) translateY(-50%)}[data-sonner-toast][data-swiping=false][data-removed=true]::before{content:'';position:absolute;inset:0;transform:scaleY(2)}[data-sonner-toast][data-expanded=true]::after{content:'';position:absolute;left:0;height:calc(var(--gap) + 1px);bottom:100%;width:100%}[data-sonner-toast][data-mounted=true]{--y:translateY(0);opacity:1}[data-sonner-toast][data-expanded=false][data-front=false]{--scale:var(--toasts-before) * 0.05 + 1;--y:translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale)));height:var(--front-toast-height)}[data-sonner-toast]>*{transition:opacity .4s}[data-sonner-toast][data-x-position=right]{right:0}[data-sonner-toast][data-x-position=left]{left:0}[data-sonner-toast][data-expanded=false][data-front=false][data-styled=true]>*{opacity:0}[data-sonner-toast][data-visible=false]{opacity:0;pointer-events:none}[data-sonner-toast][data-mounted=true][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset)));height:var(--initial-height)}[data-sonner-toast][data-removed=true][data-front=true][data-swipe-out=false]{--y:translateY(calc(var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset) + var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=false]{--y:translateY(40%);opacity:0;transition:transform .5s,opacity .2s}[data-sonner-toast][data-removed=true][data-front=false]::before{height:calc(var(--initial-height) + 20%)}[data-sonner-toast][data-swiping=true]{transform:var(--y) translateY(var(--swipe-amount-y,0)) translateX(var(--swipe-amount-x,0));transition:none}[data-sonner-toast][data-swiped=true]{user-select:none}[data-sonner-toast][data-swipe-out=true][data-y-position=bottom],[data-sonner-toast][data-swipe-out=true][data-y-position=top]{animation-duration:.2s;animation-timing-function:ease-out;animation-fill-mode:forwards}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=left]{animation-name:swipe-out-left}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=right]{animation-name:swipe-out-right}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=up]{animation-name:swipe-out-up}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=down]{animation-name:swipe-out-down}@keyframes swipe-out-left{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) - 100%));opacity:0}}@keyframes swipe-out-right{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) + 100%));opacity:0}}@keyframes swipe-out-up{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) - 100%));opacity:0}}@keyframes swipe-out-down{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) + 100%));opacity:0}}@media (max-width:600px){[data-sonner-toaster]{position:fixed;right:var(--mobile-offset-right);left:var(--mobile-offset-left);width:100%}[data-sonner-toaster][dir=rtl]{left:calc(var(--mobile-offset-left) * -1)}[data-sonner-toaster] [data-sonner-toast]{left:0;right:0;width:calc(100% - var(--mobile-offset-left) * 2)}[data-sonner-toaster][data-x-position=left]{left:var(--mobile-offset-left)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--mobile-offset-bottom)}[data-sonner-toaster][data-y-position=top]{top:var(--mobile-offset-top)}[data-sonner-toaster][data-x-position=center]{left:var(--mobile-offset-left);right:var(--mobile-offset-right);transform:none}}[data-sonner-toaster][data-sonner-theme=light]{--normal-bg:#fff;--normal-border:var(--gray4);--normal-text:var(--gray12);--success-bg:hsl(143, 85%, 96%);--success-border:hsl(145, 92%, 87%);--success-text:hsl(140, 100%, 27%);--info-bg:hsl(208, 100%, 97%);--info-border:hsl(221, 91%, 93%);--info-text:hsl(210, 92%, 45%);--warning-bg:hsl(49, 100%, 97%);--warning-border:hsl(49, 91%, 84%);--warning-text:hsl(31, 92%, 45%);--error-bg:hsl(359, 100%, 97%);--error-border:hsl(359, 100%, 94%);--error-text:hsl(360, 100%, 45%)}[data-sonner-toaster][data-sonner-theme=light] [data-sonner-toast][data-invert=true]{--normal-bg:#000;--normal-border:hsl(0, 0%, 20%);--normal-text:var(--gray1)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-invert=true]{--normal-bg:#fff;--normal-border:var(--gray3);--normal-text:var(--gray12)}[data-sonner-toaster][data-sonner-theme=dark]{--normal-bg:#000;--normal-bg-hover:hsl(0, 0%, 12%);--normal-border:hsl(0, 0%, 20%);--normal-border-hover:hsl(0, 0%, 25%);--normal-text:var(--gray1);--success-bg:hsl(150, 100%, 6%);--success-border:hsl(147, 100%, 12%);--success-text:hsl(150, 86%, 65%);--info-bg:hsl(215, 100%, 6%);--info-border:hsl(223, 43%, 17%);--info-text:hsl(216, 87%, 65%);--warning-bg:hsl(64, 100%, 6%);--warning-border:hsl(60, 100%, 9%);--warning-text:hsl(46, 87%, 65%);--error-bg:hsl(358, 76%, 10%);--error-border:hsl(357, 89%, 16%);--error-text:hsl(358, 100%, 81%)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]{background:var(--normal-bg);border-color:var(--normal-border);color:var(--normal-text)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]:hover{background:var(--normal-bg-hover);border-color:var(--normal-border-hover)}[data-rich-colors=true][data-sonner-toast][data-type=success]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=success] [data-close-button]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=info]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=info] [data-close-button]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning] [data-close-button]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=error]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}[data-rich-colors=true][data-sonner-toast][data-type=error] [data-close-button]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}.sonner-loading-wrapper{--size:16px;height:var(--size);width:var(--size);position:absolute;inset:0;z-index:10}.sonner-loading-wrapper[data-visible=false]{transform-origin:center;animation:sonner-fade-out .2s ease forwards}.sonner-spinner{position:relative;top:50%;left:50%;height:var(--size);width:var(--size)}.sonner-loading-bar{animation:sonner-spin 1.2s linear infinite;background:var(--gray11);border-radius:6px;height:8%;left:-10%;position:absolute;top:-3.9%;width:24%}.sonner-loading-bar:first-child{animation-delay:-1.2s;transform:rotate(.0001deg) translate(146%)}.sonner-loading-bar:nth-child(2){animation-delay:-1.1s;transform:rotate(30deg) translate(146%)}.sonner-loading-bar:nth-child(3){animation-delay:-1s;transform:rotate(60deg) translate(146%)}.sonner-loading-bar:nth-child(4){animation-delay:-.9s;transform:rotate(90deg) translate(146%)}.sonner-loading-bar:nth-child(5){animation-delay:-.8s;transform:rotate(120deg) translate(146%)}.sonner-loading-bar:nth-child(6){animation-delay:-.7s;transform:rotate(150deg) translate(146%)}.sonner-loading-bar:nth-child(7){animation-delay:-.6s;transform:rotate(180deg) translate(146%)}.sonner-loading-bar:nth-child(8){animation-delay:-.5s;transform:rotate(210deg) translate(146%)}.sonner-loading-bar:nth-child(9){animation-delay:-.4s;transform:rotate(240deg) translate(146%)}.sonner-loading-bar:nth-child(10){animation-delay:-.3s;transform:rotate(270deg) translate(146%)}.sonner-loading-bar:nth-child(11){animation-delay:-.2s;transform:rotate(300deg) translate(146%)}.sonner-loading-bar:nth-child(12){animation-delay:-.1s;transform:rotate(330deg) translate(146%)}@keyframes sonner-fade-in{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}@keyframes sonner-fade-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}@keyframes sonner-spin{0%{opacity:1}100%{opacity:.15}}@media (prefers-reduced-motion){.sonner-loading-bar,[data-sonner-toast],[data-sonner-toast]>*{transition:none!important;animation:none!important}}.sonner-loader{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center;transition:opacity .2s,transform .2s}.sonner-loader[data-visible=false]{opacity:0;transform:scale(.8) translate(-50%,-50%)}</style><link rel="modulepreload" as="script" crossorigin="" href="https://journey-shield-continuous.lovable.app/assets/check-ZUSc416R.js"></head><body><!--$--><div class="min-h-screen bg-background"><header class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur"><div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"><a class="min-w-0 active" href="/" data-status="active" aria-current="page"><span class="flex items-center gap-2"><svg viewBox="0 0 48 48" class="h-8 w-8" aria-hidden="true"><defs><linearGradient id="sj-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="oklch(0.66 0.17 273)"></stop><stop offset="60%" stop-color="oklch(0.62 0.15 245)"></stop><stop offset="100%" stop-color="oklch(0.74 0.19 152)"></stop></linearGradient></defs><path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" fill="url(#sj-grad)" opacity="0.16"></path><path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" fill="none" stroke="url(#sj-grad)" stroke-width="2.4" stroke-linejoin="round"></path><path d="M15 30c4-1.5 4.5-6 9-6s5 -4.5 9-6" fill="none" stroke="url(#sj-grad)" stroke-width="2.6" stroke-linecap="round"></path><circle cx="15" cy="30" r="2.8" fill="oklch(0.66 0.17 273)"></circle><circle cx="33" cy="18" r="2.8" fill="oklch(0.74 0.19 152)"></circle></svg><span class="text-lg font-bold tracking-tight">Safe<span class="text-gradient">Journey</span></span></span></a><nav class="flex shrink-0 items-center gap-2"><a href="/how-it-works" class="items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs hidden sm:inline-flex">How it works</a><a href="/admin" class="items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs hidden sm:inline-flex">Admin</a><a href="/auth" class="inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 gradient-shield text-primary-foreground font-semibold shadow-glow hover:opacity-90 h-8 rounded-md px-3 text-xs">Get started</a></nav></div></header><main><section class="gradient-hero relative overflow-hidden"><div class="mx-auto max-w-6xl px-4 py-16 sm:py-24"><span class="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-3.5 w-3.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> One Journey. One Safety Session. Continuous Protection.</span><h1 class="mt-5 max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">Your journey should never have a<!-- --> <span class="text-gradient">safety gap.</span></h1><p class="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">SafeJourney keeps your safety session active across trains, cabs, autos and walking — automatically.</p><div class="mt-7 flex flex-wrap gap-3"><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 gradient-shield text-primary-foreground font-semibold shadow-glow hover:opacity-90 h-11 rounded-xl px-8 text-base">Start Safe Journey</button><a href="/how-it-works" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-border bg-surface-2 text-foreground hover:bg-secondary h-11 rounded-xl px-8 text-base">See How It Works</a><button class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-11 rounded-xl px-8 text-base"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play h-4 w-4" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> Launch Demo</button></div><div class="mt-12 rounded-2xl border border-border bg-surface/70 p-5 backdrop-blur"><div class="relative"><div class="h-1.5 w-full rounded-full bg-border"></div><div class="absolute inset-0 h-1.5 rounded-full gradient-shield"></div><span class="absolute -top-3 h-7 w-7 animate-shield-travel rounded-full border border-safe/50 bg-safe/25 text-center text-sm leading-6">🛡️</span></div><ol class="mt-6 flex flex-wrap gap-2"><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🏠 Home</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🚆 Train</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🚉 Station</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🚶 Walking</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🛺 Auto</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🚶 Walking</li><li class="rounded-full border border-safe/30 bg-safe/10 px-3 py-1.5 text-xs font-medium sm:text-sm">🏠 Home</li></ol><p class="mt-4 text-sm font-semibold text-safe">One active safety session. Zero handoff gaps.</p></div></div></section><section class="mx-auto max-w-6xl px-4 py-14"><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><div class="rounded-xl border text-card-foreground shadow bg-surface"><div class="p-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-radar h-6 w-6 text-primary" aria-hidden="true"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path><path d="M12 18h.01"></path><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg><p class="mt-3 font-semibold">Automatic transport detection</p><p class="mt-1 text-sm text-muted-foreground">Train, walking, auto and cab transitions detected from ordinary phone signals.</p></div></div><div class="rounded-xl border text-card-foreground shadow bg-surface"><div class="p-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-6 w-6 text-primary" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><p class="mt-3 font-semibold">Never-broken session</p><p class="mt-1 text-sm text-muted-foreground">Changing transport never restarts or pauses monitoring.</p></div></div><div class="rounded-xl border text-card-foreground shadow bg-surface"><div class="p-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-siren h-6 w-6 text-primary" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"></path><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"></path><path d="M21 12h1"></path><path d="M18.5 4.5 18 5"></path><path d="M2 12h1"></path><path d="M12 2v1"></path><path d="m4.929 4.929.707.707"></path><path d="M12 12v6"></path></svg><p class="mt-3 font-semibold">One-tap SOS</p><p class="mt-1 text-sm text-muted-foreground">Location, journey details and last transport mode shared instantly with contacts.</p></div></div><div class="rounded-xl border text-card-foreground shadow bg-surface"><div class="p-5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users h-6 w-6 text-primary" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><p class="mt-3 font-semibold">Your trusted circle</p><p class="mt-1 text-sm text-muted-foreground">You decide who is alerted on delays, deviations or emergencies.</p></div></div></div></section><section class="mx-auto max-w-6xl px-4 pb-14"><section><h2 class="text-2xl font-bold tracking-tight sm:text-3xl">The core innovation</h2><p class="mt-1 text-sm text-muted-foreground">Safety today is owned by transport operators. It should be owned by the journey.</p><div class="mt-5 grid gap-4 lg:grid-cols-2"><div class="rounded-2xl border border-alert/40 bg-alert/5 p-5"><p class="text-sm font-bold uppercase tracking-wide text-alert">Traditional system</p><ol class="mt-4 space-y-2"><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-safe/30 bg-safe/5"><span class="truncate">Train</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-alert/30 bg-alert/10"><span class="truncate">Station</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4 shrink-0 text-alert" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-alert/30 bg-alert/10"><span class="truncate">Walking</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4 shrink-0 text-alert" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-safe/30 bg-safe/5"><span class="truncate">Auto</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-alert/30 bg-alert/10"><span class="truncate">Walking</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4 shrink-0 text-alert" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-sm border-alert/30 bg-alert/10"><span class="truncate">Home</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4 shrink-0 text-alert" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></li></ol><p class="mt-3 text-xs text-alert">Protection drops at every handoff.</p></div><div class="rounded-2xl border border-safe/40 bg-safe/5 p-5"><p class="text-sm font-bold uppercase tracking-wide text-safe">SafeJourney</p><ol class="mt-4 space-y-2"><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Train</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Station</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Walking</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Auto</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Walking</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li><li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-safe/30 bg-safe/10 px-3 py-2.5 text-sm"><span class="truncate">Home</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check h-4 w-4 shrink-0 text-safe" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></li></ol><p class="mt-3 text-xs font-semibold text-safe">ONE CONTINUOUS SAFETY SESSION</p></div></div></section></section><section class="mx-auto max-w-6xl px-4 pb-20"><div class="rounded-3xl border border-primary/40 bg-primary/10 p-8 text-center"><h2 class="text-2xl font-bold sm:text-3xl">Built for the gap between the train and the cab</h2><p class="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">Works on a normal smartphone. No data-sharing agreement needed between railways, government or private operators.</p><div class="mt-6 flex flex-wrap justify-center gap-3"><a href="/auth" class="inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 gradient-shield text-primary-foreground font-semibold shadow-glow hover:opacity-90 h-11 rounded-xl px-8 text-base">Create safety profile</a><a href="/dashboard" class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-border bg-surface-2 text-foreground hover:bg-secondary h-11 rounded-xl px-8 text-base">Open dashboard</a></div></div></section></main><footer class="border-t border-border py-8"><div class="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4"><p class="min-w-0 text-xs text-muted-foreground">Hackathon prototype. Detection, notifications and maps are simulated; not connected to police, railways or cab operators.</p><a href="/privacy" class="shrink-0 text-xs font-medium text-primary hover:underline">Privacy &amp; Safety</a></div></footer></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><script type="module" async="" src="/assets/index-iL2O5xz_.js"></script>
-<aside id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable">
-	<a id="lovable-badge-cta" target="_blank" href="https://lovable.dev/projects/lovp_47800ftaz49v29wbp9rtncs76q?utm_source=lovable-badge" rel="noopener nofollow" aria-label="Edit with Lovable">
-		<span id="lovable-badge-text">Edit with</span>
-		<svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
-  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"></path>
-  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"></path>
-  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"></path>
-  <defs>
-    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
-      <stop offset=".106" stop-color="#FE7B02"></stop>
-      <stop offset=".394" stop-color="#FE3F21"></stop>
-      <stop offset=".608" stop-color="#F858BC"></stop>
-      <stop offset=".929" stop-color="#575ECF"></stop>
-    </radialGradient>
-  </defs>
-</svg>
+    <title>SafeJourney - Continuous Travel Safety</title>
 
 
-	</a>
-	
-	<span id="lovable-badge-divider" aria-hidden="true"></span>
-	
-	<button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"></path>
-		</svg>
-	</button>
-</aside>
-<script>
-	// Don't show the lovable-badge if the page is in an iframe or if it's being rendered by puppeteer (screenshot service)
-	if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
-		var badge = document.getElementById('lovable-badge');
-		if (badge) {
-			badge.style.display = 'none';
-		}
-	}
+    <!-- =========================
+         ALL CSS IN THIS FILE
+    ========================== -->
 
-	// Add click event listener to close button with animation
-	var closeButton = document.getElementById('lovable-badge-close');
-	if (closeButton) {
-		closeButton.addEventListener('click', function(event) {
-			event.preventDefault();
-			event.stopPropagation();
-			var badge = document.getElementById('lovable-badge');
-			if (badge) {
-				badge.classList.add('closing');
-				setTimeout(function() {
-					if (badge) {
-						badge.style.display = 'none';
-					}
-				}, 240);
-			}
-		});
-	}
-</script>
-</body></html>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: white;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+
+            height: 75px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: rgba(7, 17, 31, 0.95);
+
+            border-bottom: 1px solid #1d3043;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+        }
+
+
+        .logo {
+
+            font-size: 23px;
+
+            font-weight: bold;
+
+            color: white;
+
+        }
+
+
+        .logo span {
+
+            color: #1bd4a4;
+
+        }
+
+
+        nav {
+
+            display: flex;
+
+            gap: 30px;
+
+        }
+
+
+        nav a {
+
+            color: #aebdcd;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+
+        }
+
+
+        nav a:hover {
+
+            color: #1bd4a4;
+
+        }
+
+
+        .get-started {
+
+            background: #1bd4a4;
+
+            color: #04130f;
+
+            border: none;
+
+            padding: 11px 20px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+
+            min-height: 700px;
+
+            padding: 100px 7%;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+            background:
+
+            radial-gradient(
+
+                circle at 15% 20%,
+
+                #123653,
+
+                transparent 35%
+
+            );
+
+        }
+
+
+        .small-label {
+
+            display: inline-block;
+
+            color: #1bd4a4;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: 60px;
+
+            line-height: 1.05;
+
+            margin-bottom: 25px;
+
+            max-width: 700px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: #1bd4a4;
+
+        }
+
+
+        .hero-text {
+
+            color: #9badbf;
+
+            font-size: 18px;
+
+            max-width: 620px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+        }
+
+
+        .primary {
+
+            padding: 15px 24px;
+
+            background: #1bd4a4;
+
+            color: #03120e;
+
+            border: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .primary:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 10px 25px rgba(27, 212, 164, 0.25);
+
+        }
+
+
+        .secondary {
+
+            padding: 15px 24px;
+
+            background: transparent;
+
+            color: white;
+
+            border: 1px solid #38536b;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           JOURNEY CARD
+        ========================== */
+
+        .journey-card {
+
+            background: #0d1c2b;
+
+            border: 1px solid #243d53;
+
+            border-radius: 22px;
+
+            padding: 30px;
+
+            box-shadow:
+
+            0 30px 80px rgba(0,0,0,0.35);
+
+        }
+
+
+        .card-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .shield {
+
+            width: 55px;
+
+            height: 55px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #102d35;
+
+            border-radius: 15px;
+
+            font-size: 28px;
+
+        }
+
+
+        .card-top h3 {
+
+            font-size: 18px;
+
+        }
+
+
+        .card-top p {
+
+            color: #7f93a7;
+
+            font-size: 13px;
+
+        }
+
+
+        .journey-list {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 5px;
+
+        }
+
+
+        .journey-point {
+
+            text-align: center;
+
+            min-width: 50px;
+
+        }
+
+
+        .journey-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 50%;
+
+            background: #132a3c;
+
+            border: 1px solid #2b4b61;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: auto;
+
+            font-size: 21px;
+
+        }
+
+
+        .journey-point p {
+
+            font-size: 10px;
+
+            color: #a1b1c1;
+
+            margin-top: 7px;
+
+        }
+
+
+        .journey-connection {
+
+            flex: 1;
+
+            height: 2px;
+
+            background: #1bd4a4;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .active-status {
+
+            margin-top: 35px;
+
+            padding: 16px;
+
+            background: #0b292b;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            color: #9cafbf;
+
+        }
+
+
+        .green-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            background: #1bd4a4;
+
+            display: inline-block;
+
+            border-radius: 50%;
+
+            margin-right: 7px;
+
+        }
+
+
+        .active-status strong {
+
+            color: #1bd4a4;
+
+            margin-left: 5px;
+
+        }
+
+
+        /* =========================
+           GENERAL SECTION
+        ========================== */
+
+        section {
+
+            padding: 110px 7%;
+
+        }
+
+
+        .section-heading {
+
+            max-width: 750px;
+
+            text-align: center;
+
+            margin: auto;
+
+            margin-bottom: 60px;
+
+        }
+
+
+        .section-heading small {
+
+            color: #1bd4a4;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 43px;
+
+            line-height: 1.15;
+
+            margin: 15px 0;
+
+        }
+
+
+        .section-heading h2 span {
+
+            color: #1bd4a4;
+
+        }
+
+
+        .section-heading p {
+
+            color: #91a4b7;
+
+        }
+
+
+        /* =========================
+           CONTINUOUS JOURNEY
+        ========================== */
+
+        .journey-section {
+
+            background: #091724;
+
+        }
+
+
+        .journey-flow {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            max-width: 1100px;
+
+            margin: auto;
+
+        }
+
+
+        .flow-box {
+
+            text-align: center;
+
+            width: 110px;
+
+        }
+
+
+        .flow-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: auto;
+
+            border-radius: 18px;
+
+            background: #102638;
+
+            border: 1px solid #29455c;
+
+            font-size: 28px;
+
+        }
+
+
+        .flow-box h3 {
+
+            margin-top: 10px;
+
+            font-size: 13px;
+
+            color: #abb9c8;
+
+        }
+
+
+        .flow-arrow {
+
+            color: #1bd4a4;
+
+            font-size: 25px;
+
+        }
+
+
+        /* =========================
+           FEATURES
+        ========================== */
+
+        .features {
+
+            background: #07111f;
+
+        }
+
+
+        .feature-grid {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+
+            repeat(4, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .feature-card {
+
+            background: #0e1e2d;
+
+            border: 1px solid #20394f;
+
+            padding: 28px;
+
+            border-radius: 16px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .feature-card:hover {
+
+            transform: translateY(-8px);
+
+            border-color: #1bd4a4;
+
+        }
+
+
+        .feature-icon {
+
+            font-size: 32px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .feature-card h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .feature-card p {
+
+            color: #8fa3b6;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+           SOS BUTTON
+        ========================== */
+
+        .sos {
+
+            margin-top: 20px;
+
+            width: 100%;
+
+            padding: 11px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #d74c4c;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           CORE INNOVATION
+        ========================== */
+
+        .innovation {
+
+            background:
+
+            linear-gradient(
+
+                180deg,
+
+                #07111f,
+
+                #0a1927
+
+            );
+
+        }
+
+
+        .comparison {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+
+        }
+
+
+        .comparison-card {
+
+            padding: 30px;
+
+            border-radius: 16px;
+
+            background: #0e1d2c;
+
+            border: 1px solid #253c51;
+
+        }
+
+
+        .comparison-card h3 {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .comparison-flow {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #a9b7c6;
+
+            font-size: 13px;
+
+        }
+
+
+        .warning {
+
+            margin-top: 30px;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            background: #352020;
+
+            color: #ff9999;
+
+        }
+
+
+        .success {
+
+            margin-top: 30px;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            background: #10332d;
+
+            color: #30d9ad;
+
+            text-align: center;
+
+            font-weight: bold;
+
+        }
+
+
+        /* =========================
+           DASHBOARD
+        ========================== */
+
+        .dashboard {
+
+            background: #091724;
+
+        }
+
+
+        .dashboard-container {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1.5fr 1fr;
+
+            gap: 25px;
+
+        }
+
+
+        .map {
+
+            height: 430px;
+
+            border-radius: 20px;
+
+            background: #102638;
+
+            border: 1px solid #29465c;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .map-grid {
+
+            width: 100%;
+
+            height: 100%;
+
+            background-image:
+
+            linear-gradient(
+
+                #1b3b4d 1px,
+
+                transparent 1px
+
+            ),
+
+            linear-gradient(
+
+                90deg,
+
+                #1b3b4d 1px,
+
+                transparent 1px
+
+            );
+
+            background-size: 50px 50px;
+
+        }
+
+
+        .map-pin {
+
+            position: absolute;
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #071724;
+
+            border: 2px solid #1bd4a4;
+
+            font-size: 20px;
+
+            z-index: 5;
+
+        }
+
+
+        .pin-one {
+
+            left: 12%;
+
+            top: 70%;
+
+        }
+
+
+        .pin-two {
+
+            left: 45%;
+
+            top: 35%;
+
+        }
+
+
+        .pin-three {
+
+            right: 15%;
+
+            top: 20%;
+
+        }
+
+
+        .route-line {
+
+            position: absolute;
+
+            width: 65%;
+
+            height: 4px;
+
+            left: 17%;
+
+            top: 50%;
+
+            background: #1bd4a4;
+
+            transform: rotate(-25deg);
+
+            border-radius: 10px;
+
+        }
+
+
+        .map-label {
+
+            position: absolute;
+
+            bottom: 20px;
+
+            left: 20px;
+
+            padding: 10px 15px;
+
+            background: #071522;
+
+            border: 1px solid #2a455b;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+        }
+
+
+        /* DASHBOARD PANEL */
+
+        .dashboard-panel {
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background: #0e1e2d;
+
+            border: 1px solid #243d52;
+
+        }
+
+
+        .dashboard-status {
+
+            display: flex;
+
+            gap: 12px;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #203649;
+
+        }
+
+
+        .dashboard-status small {
+
+            display: block;
+
+            color: #8498ab;
+
+            margin-top: 3px;
+
+        }
+
+
+        .dashboard-row {
+
+            display: flex;
+
+            gap: 15px;
+
+            padding: 20px 0;
+
+            border-bottom: 1px solid #203649;
+
+        }
+
+
+        .dashboard-row-icon {
+
+            font-size: 22px;
+
+        }
+
+
+        .dashboard-row p {
+
+            color: #8498ab;
+
+            font-size: 13px;
+
+        }
+
+
+        .emergency {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 25px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #d74c4c;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           FINAL CTA
+        ========================== */
+
+        .cta {
+
+            text-align: center;
+
+            background: #0a1c2b;
+
+        }
+
+
+        .cta h2 {
+
+            max-width: 750px;
+
+            margin: auto;
+
+            font-size: 45px;
+
+            line-height: 1.15;
+
+        }
+
+
+        .cta h2 span {
+
+            color: #1bd4a4;
+
+        }
+
+
+        .cta p {
+
+            color: #92a5b7;
+
+            margin: 20px 0 30px;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            padding: 50px 7%;
+
+            text-align: center;
+
+            background: #050c14;
+
+            border-top: 1px solid #1d2e3e;
+
+        }
+
+
+        footer h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        footer h3 span {
+
+            color: #1bd4a4;
+
+        }
+
+
+        footer p {
+
+            color: #7e91a4;
+
+            font-size: 13px;
+
+        }
+
+
+        .prototype {
+
+            margin-top: 20px;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media(max-width: 950px) {
+
+            nav {
+
+                display: none;
+
+            }
+
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .feature-grid {
+
+                grid-template-columns:
+
+                repeat(2, 1fr);
+
+            }
+
+
+            .comparison {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .dashboard-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .navbar {
+
+                padding: 0 5%;
+
+            }
+
+
+            .get-started {
+
+                display: none;
+
+            }
+
+
+            .hero {
+
+                padding: 80px 5%;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 40px;
+
+            }
+
+
+            .buttons {
+
+                flex-direction: column;
+
+            }
+
+
+            section {
+
+                padding: 80px 5%;
+
+            }
+
+
+            .section-heading h2 {
+
+                font-size: 32px;
+
+            }
+
+
+            .feature-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .journey-list {
+
+                overflow-x: auto;
+
+                padding-bottom: 10px;
+
+            }
+
+
+            .journey-connection {
+
+                min-width: 25px;
+
+            }
+
+
+            .cta h2 {
+
+                font-size: 32px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            🛡️ Safe<span>Journey</span>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#how">
+                How It Works
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#innovation">
+                Innovation
+            </a>
+
+            <a href="#dashboard">
+                Dashboard
+            </a>
+
+        </nav>
+
+
+        <button
+            class="get-started"
+            onclick="startJourney()">
+
+            Get Started
+
+        </button>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero" id="home">
+
+
+        <div class="hero-content">
+
+            <div class="small-label">
+
+                ONE JOURNEY. ONE SAFETY SESSION.
+                CONTINUOUS PROTECTION.
+
+            </div>
+
+
+            <h1>
+
+                Your journey should never have
+                <span>a safety gap.</span>
+
+            </h1>
+
+
+            <p class="hero-text">
+
+                SafeJourney keeps your safety session
+                active across trains, cabs, autos and
+                walking — automatically.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <button
+                    class="primary"
+                    onclick="startJourney()">
+
+                    🛡️ Start Safe Journey
+
+                </button>
+
+
+                <button
+                    class="secondary"
+                    onclick="goTo('how')">
+
+                    ▶ See How It Works
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- JOURNEY VISUAL -->
+
+        <div class="journey-card">
+
+
+            <div class="card-top">
+
+                <div class="shield">
+
+                    🛡️
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Safe Journey Active
+                    </h3>
+
+                    <p>
+                        Continuous protection enabled
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="journey-list">
+
+
+                <div class="journey-point">
+
+                    <div class="journey-icon">
+                        🏠
+                    </div>
+
+                    <p>
+                        Home
+                    </p>
+
+                </div>
+
+
+                <div class="journey-connection"></div>
+
+
+                <div class="journey-point">
+
+                    <div class="journey-icon">
+                        🚆
+                    </div>
+
+                    <p>
+                        Train
+                    </p>
+
+                </div>
+
+
+                <div class="journey-connection"></div>
+
+
+                <div class="journey-point">
+
+                    <div class="journey-icon">
+                        🚉
+                    </div>
+
+                    <p>
+                        Station
+                    </p>
+
+                </div>
+
+
+                <div class="journey-connection"></div>
+
+
+                <div class="journey-point">
+
+                    <div class="journey-icon">
+                        🚶
+                    </div>
+
+                    <p>
+                        Walking
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="active-status">
+
+                <span class="green-dot"></span>
+
+                One active safety session
+
+                <strong>
+                    Zero handoff gaps
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTINUOUS JOURNEY
+    ========================== -->
+
+    <section
+        class="journey-section"
+        id="how">
+
+
+        <div class="section-heading">
+
+            <small>
+                ONE CONTINUOUS JOURNEY
+            </small>
+
+
+            <h2>
+
+                Protection that follows
+                <span>your entire journey.</span>
+
+            </h2>
+
+
+            <p>
+
+                Your safety does not stop when you
+                leave one mode of transport and enter another.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="journey-flow">
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🏠
+                </div>
+
+                <h3>
+                    Home
+                </h3>
+
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🚆
+                </div>
+
+                <h3>
+                    Train
+                </h3>
+
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🚉
+                </div>
+
+                <h3>
+                    Station
+                </h3>
+
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🚶
+                </div>
+
+                <h3>
+                    Walking
+                </h3>
+
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🛺
+                </div>
+
+                <h3>
+                    Auto
+                </h3>
+
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div class="flow-box">
+
+                <div class="flow-icon">
+                    🏠
+                </div>
+
+                <h3>
+                    Destination
+                </h3>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section
+        class="features"
+        id="features">
+
+
+        <div class="section-heading">
+
+            <small>
+                WHY SAFEJOURNEY
+            </small>
+
+
+            <h2>
+
+                Safety that doesn't
+                <span>break between modes.</span>
+
+            </h2>
+
+        </div>
+
+
+
+        <div class="feature-grid">
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📡
+                </div>
+
+                <h3>
+                    Automatic Transport Detection
+                </h3>
+
+                <p>
+
+                    Train, walking, auto and cab
+                    transitions can be detected using
+                    ordinary smartphone signals.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔄
+                </div>
+
+                <h3>
+                    Never-Broken Session
+                </h3>
+
+                <p>
+
+                    Changing transportation does not
+                    restart or pause your safety monitoring.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🚨
+                </div>
+
+                <h3>
+                    One-Tap SOS
+                </h3>
+
+                <p>
+
+                    Location, journey details and last
+                    transport mode can be shared instantly
+                    with trusted contacts.
+
+                </p>
+
+
+                <button
+                    class="sos"
+                    onclick="sendSOS()">
+
+                    🚨 TEST SOS
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FEATURE 4 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Your Trusted Circle
+                </h3>
+
+                <p>
+
+                    You decide who is alerted on delays,
+                    deviations or emergencies.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CORE INNOVATION
+    ========================== -->
+
+    <section
+        class="innovation"
+        id="innovation">
+
+
+        <div class="section-heading">
+
+            <small>
+                THE CORE INNOVATION
+            </small>
+
+
+            <h2>
+
+                Safety should belong to the
+                <span>journey.</span>
+
+            </h2>
+
+
+            <p>
+
+                Traditional safety systems are often
+                connected to individual transport operators.
+                SafeJourney changes this model by making
+                the entire journey one continuous safety session.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="comparison">
+
+
+            <!-- TRADITIONAL -->
+
+            <div class="comparison-card">
+
+                <h3>
+                    ❌ Traditional System
+                </h3>
+
+
+                <div class="comparison-flow">
+
+                    <span>🚆 Train</span>
+
+                    <span>→</span>
+
+                    <span>🚉 Station</span>
+
+                    <span>→</span>
+
+                    <span>🚶 Walking</span>
+
+                    <span>→</span>
+
+                    <span>🛺 Auto</span>
+
+                    <span>→</span>
+
+                    <span>🏠 Home</span>
+
+                </div>
+
+
+                <div class="warning">
+
+                    ⚠️ Protection may drop at
+                    every handoff.
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SAFEJOURNEY -->
+
+            <div class="comparison-card">
+
+                <h3>
+                    🛡️ SafeJourney
+                </h3>
+
+
+                <div class="comparison-flow">
+
+                    <span>🚆 Train</span>
+
+                    <span>→</span>
+
+                    <span>🚉 Station</span>
+
+                    <span>→</span>
+
+                    <span>🚶 Walking</span>
+
+                    <span>→</span>
+
+                    <span>🛺 Auto</span>
+
+                    <span>→</span>
+
+                    <span>🏠 Home</span>
+
+                </div>
+
+
+                <div class="success">
+
+                    ✓ ONE CONTINUOUS SAFETY SESSION
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         DASHBOARD
+    ========================== -->
+
+    <section
+        class="dashboard"
+        id="dashboard">
+
+
+        <div class="section-heading">
+
+            <small>
+                SAFETY DASHBOARD
+            </small>
+
+
+            <h2>
+
+                Monitor your journey
+                <span>in real time.</span>
+
+            </h2>
+
+        </div>
+
+
+
+        <div class="dashboard-container">
+
+
+            <!-- MAP -->
+
+            <div class="map">
+
+
+                <div class="map-grid"></div>
+
+
+                <div
+                    class="map-pin pin-one">
+
+                    🏠
+
+                </div>
+
+
+                <div
+                    class="map-pin pin-two">
+
+                    🚆
+
+                </div>
+
+
+                <div
+                    class="map-pin pin-three">
+
+                    📍
+
+                </div>
+
+
+                <div class="route-line"></div>
+
+
+                <div class="map-label">
+
+                    📍 Current Location
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DASHBOARD PANEL -->
+
+            <div class="dashboard-panel">
+
+
+                <div class="dashboard-status">
+
+                    <span class="green-dot"></span>
+
+
+                    <div>
+
+                        <strong>
+                            Journey Active
+                        </strong>
+
+                        <small>
+                            Continuous protection enabled
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="dashboard-row">
+
+                    <div class="dashboard-row-icon">
+                        🚆
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Current Mode
+                        </strong>
+
+                        <p>
+                            Train
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="dashboard-row">
+
+                    <div class="dashboard-row-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Location
+                        </strong>
+
+                        <p>
+                            Tracking enabled
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="dashboard-row">
+
+                    <div class="dashboard-row-icon">
+                        👥
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Trusted Contacts
+                        </strong>
+
+                        <p>
+                            3 contacts connected
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <button
+                    class="emergency"
+                    onclick="sendSOS()">
+
+                    🚨 EMERGENCY SOS
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+
+        <h2>
+
+            Don't let the journey become
+            <span>the safety gap.</span>
+
+        </h2>
+
+
+        <p>
+
+            Start a continuous safety session
+            for your next journey.
+
+        </p>
+
+
+        <button
+            class="primary"
+            onclick="startJourney()">
+
+            🛡️ Start Safe Journey
+
+        </button>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <h3>
+
+            🛡️ Safe<span>Journey</span>
+
+        </h3>
+
+
+        <p>
+
+            Continuous protection for every
+            part of your journey.
+
+        </p>
+
+
+        <p class="prototype">
+
+            Hackathon Prototype • Detection,
+            notifications and maps are simulated.
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         ALL JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+
+        /* =========================
+           START JOURNEY
+        ========================== */
+
+        function startJourney() {
+
+            alert(
+
+                "🛡️ SAFEJOURNEY STARTED!\n\n" +
+
+                "Your continuous safety session is now active.\n\n" +
+
+                "✓ Location monitoring enabled\n" +
+
+                "✓ Transport detection enabled\n" +
+
+                "✓ Trusted contacts connected\n\n" +
+
+                "Zero handoff gaps."
+
+            );
+
+        }
+
+
+
+        /* =========================
+           SOS
+        ========================== */
+
+        function sendSOS() {
+
+
+            let confirmSOS = confirm(
+
+                "🚨 EMERGENCY SOS\n\n" +
+
+                "This is a hackathon prototype.\n\n" +
+
+                "Do you want to simulate sending an SOS alert?"
+
+            );
+
+
+            if (confirmSOS) {
+
+                alert(
+
+                    "🚨 SOS ALERT SENT!\n\n" +
+
+                    "Your trusted contacts have been notified.\n\n" +
+
+                    "📍 Location shared\n" +
+
+                    "🚆 Last transport mode shared\n" +
+
+                    "🛡️ Safety session information shared"
+
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================
+           SMOOTH SCROLL
+        ========================== */
+
+        function goTo(id) {
+
+            document
+
+                .getElementById(id)
+
+                .scrollIntoView({
+
+                    behavior: "smooth"
+
+                });
+
+        }
+
+
+
+        /* =========================
+           DEMO TRANSPORT DETECTION
+        ========================== */
+
+        const transportModes = [
+
+            "🚆 Train",
+
+            "🚉 Station",
+
+            "🚶 Walking",
+
+            "🛺 Auto",
+
+            "🚕 Cab"
+
+        ];
+
+
+        let currentTransport = 0;
+
+
+        function simulateTransportChange() {
+
+
+            currentTransport++;
+
+
+            if (
+                currentTransport >=
+                transportModes.length
+            ) {
+
+                currentTransport = 0;
+
+            }
+
+
+            console.log(
+
+                "Current Transport: " +
+
+                transportModes[currentTransport]
+
+            );
+
+        }
+
+
+
+        /* =========================
+           DEMO TIMER
+        ========================== */
+
+        let journeySeconds = 0;
+
+
+        setInterval(function() {
+
+
+            journeySeconds++;
+
+
+            console.log(
+
+                "SafeJourney active for " +
+
+                journeySeconds +
+
+                " seconds"
+
+            );
+
+
+        }, 1000);
+
+
+    </script>
+
+
+</body>
+
+</html>
